@@ -16,10 +16,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check Project File
-        run: |
-          echo "Starting CI Pipeline"
-          test -f index.html
-          echo "index.html found successfully"
+        run: test -f index.html
+
+      - name: Test HTML Content
+        run: grep -q "Hello Mayur!" index.html
 
       - name: CI Success
-        run: echo "My First CI Pipeline is Successful!"
+        run: echo "All tests passed!"
