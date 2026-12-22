@@ -1,0 +1,25 @@
+
+name: First CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Project File
+        run: |
+          echo "Starting CI Pipeline"
+          test -f index.html
+          echo "index.html found successfully"
+
+      - name: CI Success
+        run: echo "My First CI Pipeline is Successful!"
